@@ -95,7 +95,7 @@ python 06_file_integrity_scan.py --root /path/FullBody_MotionDataset
 ```
 
 ### 07_plot_annotation_session.py
-Plots one segment's acceleration over a full recording session, with shaded activity segments and the binary `ML_label` (Fig. 4 of the paper). Axis colours match `02_plot_walk.py`: x blue, y orange, z green.
+Plots one segment's acceleration over a full recording session, with shaded activity segments and the binary `ML_label`. It is a session-overview view like Fig. 4 of the paper, though not the script that produced that figure. Axis colours match `02_plot_walk.py`: x blue, y orange, z green.
 
 Run:
 ```bash

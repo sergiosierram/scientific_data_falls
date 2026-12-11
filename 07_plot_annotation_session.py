@@ -1,4 +1,4 @@
-"""Plot a full recording session with its activity and fall labels (Fig. 4 of the Data Descriptor).
+"""Plot a full recording session with its activity and fall labels.
 
 Upper panel: x, y and z acceleration of one segment, with each labelled activity shaded
 and "No Label" periods shaded grey. Lower panel: the binary ML_label (1 = fall), with fall
