@@ -76,6 +76,37 @@ python 04_summary_quality.py \
   --angular-file "Segment Angular Velocity.csv"
 ```
 
+### 05_signal_quality_comparison.py
+Compares signal quality between this dataset and UP-Fall, UMAFall and GSTRIDE at matched sensor locations. Signals are harmonised to 20 Hz and 0.3-8 Hz, then the noise floor and SPARC smoothness are computed (Table 4 of the paper). Also regenerates the comparison figures (`fig_adl_comparison.pdf`, `fig_falls_all_directions.pdf`). The external datasets must be downloaded separately. Paths are set at the top of the script; written for Google Colab with Google Drive mounted.
+
+Run:
+```bash
+python 05_signal_quality_comparison.py --selftest   # metric sanity check
+python 05_signal_quality_comparison.py              # full run
+```
+
+### 06_file_integrity_scan.py
+Scans every CSV of the deposited dataset and reports, per file, the frame count, the percentage of missing values and the zero-variance channels (Table 3 of the paper). It reads the Figshare archive over HTTP range requests, so no full download is needed. It can also read a local copy.
+
+Run:
+```bash
+python 06_file_integrity_scan.py                                  # Figshare archive
+python 06_file_integrity_scan.py --root /path/FullBody_MotionDataset
+```
+
+### 07_plot_annotation_session.py
+Plots one segment's acceleration over a full recording session, with shaded activity segments and the binary `ML_label` (Fig. 4 of the paper). Axis colours match `02_plot_walk.py`: x blue, y orange, z green.
+
+Run:
+```bash
+python 07_plot_annotation_session.py \
+  --root /Volumes/Elements/XSens_FullBody_MotionDataset \
+  --participant Participant_3 --condition No-Walker --segment "Left Foot"
+```
+
 ## Notes
 - Scripts assume the dataset uses `Participant_*` folders.
 - EPS outputs are saved in the project folder by default.
+
+## Licence
+Code released under the MIT Licence (see `LICENSE`). The dataset itself is distributed via Figshare (doi:10.6084/m9.figshare.32023536) under its own licence.
